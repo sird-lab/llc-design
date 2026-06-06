@@ -10,3 +10,9 @@ services/apps/viewer/web/.env.local
 services/.local/
 services/uv.lock
 sample-e2e.mp4
+
+# Generated/shared artifacts
+generated/
+docs/*.pdf
+docs/*.docx
+docs/*.pptx
