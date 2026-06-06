@@ -1,0 +1,12 @@
+.DS_Store
+**/.DS_Store
+**/__pycache__/
+**/*.pyc
+**/.pytest_cache/
+**/node_modules/
+**/dist/
+services/.env
+services/apps/viewer/web/.env.local
+services/.local/
+services/uv.lock
+sample-e2e.mp4
