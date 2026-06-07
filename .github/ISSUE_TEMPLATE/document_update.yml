@@ -1,0 +1,31 @@
+name: 文書修正提案
+description: 既存文書の修正、追記、構成変更を提案する
+title: "[文書修正] "
+labels: []
+body:
+  - type: textarea
+    id: background
+    attributes:
+      label: 背景
+      description: なぜ修正が必要かを記載してください。
+    validations:
+      required: true
+  - type: textarea
+    id: changes
+    attributes:
+      label: 作業内容
+      description: 変更したい内容を箇条書きで記載してください。
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: 完了条件
+      description: 何を満たせば完了かを記載してください。
+    validations:
+      required: true
+  - type: input
+    id: files
+    attributes:
+      label: 関連ファイル
+      placeholder: "例: docs/01_establishment_basic_plan.md"

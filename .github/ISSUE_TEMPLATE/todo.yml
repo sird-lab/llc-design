@@ -1,0 +1,23 @@
+name: TODO
+description: 小さな作業項目を登録する
+title: "[TODO] "
+labels: []
+body:
+  - type: textarea
+    id: todo
+    attributes:
+      label: 作業内容
+      description: 実施する作業を記載してください。
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: 完了条件
+      description: 完了と判断する条件を記載してください。
+    validations:
+      required: true
+  - type: input
+    id: files
+    attributes:
+      label: 関連ファイル

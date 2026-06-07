@@ -1,14 +1,18 @@
 ---
-title: "社会インフラ共通基盤（仮称）戦略構想書"
-source: "06_social_infrastructure_strategic_vision.md"
+title: "HAKOBUNEΘ 戦略構想書"
+source: "06_hakobune_theta_strategic_vision.md"
 generated: "2026-06-03"
 lang: ja-JP
 toc-title: "目次"
 ---
 
-# 社会インフラ共通基盤（仮称）戦略構想書
+# HAKOBUNEΘ 戦略構想書
 
 ### Ver.1.0
+
+HAKOBUNEΘは、社会インフラ分野におけるデータ収集、AI解析、現場運用、プライベートクラウドを統合する共通基盤構想である。
+
+SIRDの初期研究テーマおよび将来的な事業基盤として位置付け、個別の研究成果を共通API、標準インターフェース、運用基盤へ接続することを目指す。
 
 ## 1. 共通基盤の必要性
 
