@@ -1,0 +1,33 @@
+name: 論点整理
+description: 設立検討上の論点を整理する
+title: "[論点] "
+labels: []
+body:
+  - type: textarea
+    id: topic
+    attributes:
+      label: 論点
+      description: 整理したい論点を記載してください。
+    validations:
+      required: true
+  - type: textarea
+    id: background
+    attributes:
+      label: 背景
+      description: 論点が発生した背景を記載してください。
+  - type: textarea
+    id: options
+    attributes:
+      label: 選択肢・考え方
+      description: 現時点の選択肢や比較観点を記載してください。
+  - type: textarea
+    id: done
+    attributes:
+      label: 完了条件
+      description: 何が整理されれば完了かを記載してください。
+    validations:
+      required: true
+  - type: input
+    id: files
+    attributes:
+      label: 関連ファイル

@@ -1,0 +1,18 @@
+{
+  "config": {
+    "MD013": false,
+    "MD025": false,
+    "MD035": false,
+    "MD024": {
+      "siblings_only": true
+    },
+    "MD033": false
+  },
+  "globs": [
+    "**/*.md"
+  ],
+  "ignores": [
+    "node_modules/**",
+    "generated/**"
+  ]
+}

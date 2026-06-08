@@ -16,3 +16,4 @@ generated/
 docs/*.pdf
 docs/*.docx
 docs/*.pptx
+.lycheecache
