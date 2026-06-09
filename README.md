@@ -58,8 +58,8 @@ SOFFICE=/path/to/soffice python3 scripts/convert_docs_to_md_pdf.py
 
 ## ライセンス
 
-現時点では、公開時のライセンスは未定です。
+本リポジトリ全体は、明示的な許諾がない限り All rights reserved とします。
 
-ライセンスを明示するまでは、著作権者がすべての権利を留保します。
+文書、構想、記述、構成、名称、補助スクリプト、その他の内容について、著作権者がすべての権利を留保します。
 
 詳細は [NOTICE](NOTICE.md) を参照してください。
