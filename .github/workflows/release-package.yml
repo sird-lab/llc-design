@@ -1,0 +1,123 @@
+name: release-package
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag, for example v0.1.0"
+        required: true
+        type: string
+      draft:
+        description: "Create the release as a draft"
+        required: true
+        default: true
+        type: boolean
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  pdf-package:
+    name: PDF release package
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install document tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libreoffice \
+            pandoc \
+            poppler-utils \
+            zip
+
+      - name: Resolve release metadata
+        id: meta
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+            tag="${{ inputs.tag }}"
+            draft="${{ inputs.draft }}"
+          else
+            tag="${GITHUB_REF_NAME}"
+            draft="false"
+          fi
+
+          safe_tag="${tag//\//-}"
+          echo "tag=${tag}" >> "$GITHUB_OUTPUT"
+          echo "draft=${draft}" >> "$GITHUB_OUTPUT"
+          echo "asset=llc-design-documents-${safe_tag}.zip" >> "$GITHUB_OUTPUT"
+
+      - name: Generate PDFs
+        run: python3 scripts/convert_docs_to_md_pdf.py
+
+      - name: Validate generated PDFs
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          pdfs=(docs/*.pdf)
+          if (( ${#pdfs[@]} == 0 )); then
+            echo "No PDFs were generated."
+            exit 1
+          fi
+
+          for pdf in "${pdfs[@]}"; do
+            pdfinfo "$pdf" | grep -q "Page size:.*A4"
+            if pdftotext -layout "$pdf" - | grep -q "目次"; then
+              echo "Unexpected table-of-contents heading remains in $pdf"
+              exit 1
+            fi
+          done
+
+      - name: Build release package
+        shell: bash
+        run: |
+          set -euo pipefail
+          package_dir="generated/release-package"
+          mkdir -p "$package_dir/docs"
+
+          cp README.md NOTICE.md PUBLICATION_CHECKLIST.md "$package_dir/"
+          cp docs/*.pdf "$package_dir/docs/"
+
+          cat > "$package_dir/RELEASE_NOTES.md" <<EOF
+          # SIRD 設立準備ナレッジベース PDF package
+
+          This package contains generated PDF documents for release tag ${{ steps.meta.outputs.tag }}.
+
+          The PDFs are generated artifacts and are not managed in Git history.
+
+          All rights reserved. See NOTICE.md for usage restrictions.
+          EOF
+
+          (
+            cd "$package_dir"
+            zip -r "../${{ steps.meta.outputs.asset }}" .
+          )
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="${{ steps.meta.outputs.tag }}"
+          asset="generated/${{ steps.meta.outputs.asset }}"
+          notes="generated/release-package/RELEASE_NOTES.md"
+          draft="${{ steps.meta.outputs.draft }}"
+
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "$asset" --clobber
+          else
+            args=(release create "$tag" "$asset" --title "$tag" --notes-file "$notes")
+            if [[ "$draft" == "true" ]]; then
+              args+=(--draft)
+            fi
+            gh "${args[@]}"
+          fi
