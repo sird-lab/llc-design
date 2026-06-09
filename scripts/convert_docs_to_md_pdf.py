@@ -20,8 +20,8 @@ NS = {"w": W_NS}
 ET.register_namespace("w", W_NS)
 ET.register_namespace("a", A_NS)
 
-PRINT_FONT = "Hiragino Sans"
-MONO_FONT = "Menlo"
+PRINT_FONT = os.environ.get("PDF_PRINT_FONT", "Noto Sans CJK JP")
+MONO_FONT = os.environ.get("PDF_MONO_FONT", "Noto Sans Mono CJK JP")
 ACCENT = "1F4E5F"
 BODY_SIZE = 21
 TITLE_SIZE = 34
