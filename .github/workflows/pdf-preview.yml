@@ -1,0 +1,57 @@
+name: pdf-preview
+
+on:
+  pull_request:
+    paths:
+      - "docs/**/*.md"
+      - "scripts/convert_docs_to_md_pdf.py"
+      - ".github/workflows/pdf-preview.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pdf-preview:
+    name: PDF preview artifact
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install document tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libreoffice \
+            pandoc \
+            poppler-utils
+
+      - name: Generate PDFs
+        run: python3 scripts/convert_docs_to_md_pdf.py
+
+      - name: Validate PDFs
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          pdfs=(docs/*.pdf)
+          if (( ${#pdfs[@]} == 0 )); then
+            echo "No PDFs were generated."
+            exit 1
+          fi
+
+          for pdf in "${pdfs[@]}"; do
+            pdfinfo "$pdf" | grep -q "Page size:.*A4"
+            if pdftotext -layout "$pdf" - | grep -q "目次"; then
+              echo "Unexpected table-of-contents heading remains in $pdf"
+              exit 1
+            fi
+          done
+
+      - name: Upload PDF preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: pdf-preview
+          path: docs/*.pdf
+          if-no-files-found: error
