@@ -71,8 +71,8 @@ toc-title: "目次"
 - OpenCode
 - LiteLLM Proxy
 - vLLM
-- Qwen系モデル
-- Nemotron系モデル
+- オープンソースのLLMモデル群
+- コード生成・日本語文書処理向けLLM
 - Private Cloud
 - GPUクラスタ
 
